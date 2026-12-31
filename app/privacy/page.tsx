@@ -2,6 +2,7 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 
 export const metadata = {
+  alternates: { canonical: "/privacy" },
   title: "Privacy Policy - Strata.SG | Singapore Renovation Company",
   description:
     "Strata.SG's Privacy Policy outlining how we collect, use, and protect your personal data in compliance with Singapore's PDPA.",

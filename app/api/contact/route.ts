@@ -3,6 +3,7 @@ import { z } from "zod"
 import { INBOX, SENDER_ADDRESS, sendEmail } from "@/lib/send-email"
 
 const contactSchema = z.object({
+  referral: z.string().max(40).optional(),
   name: z.string().trim().min(2).max(100),
   phone: z.string().trim().min(8).max(30),
   email: z.string().trim().email().max(180),
@@ -46,7 +47,7 @@ export async function POST(request: NextRequest) {
 
   if (resendKey) {
     const rows = [
-      ["Name", contact.name], ["Phone", contact.phone], ["Email", contact.email],
+      ["Entry source", contact.referral || "Unknown"], ["Name", contact.name], ["Phone", contact.phone], ["Email", contact.email],
       ["Service", contact.serviceType || "not specified"], ["Message", contact.message],
     ]
     tasks.push(

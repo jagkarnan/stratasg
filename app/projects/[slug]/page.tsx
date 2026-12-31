@@ -1,3 +1,4 @@
+import { pageMeta, SearchData } from "@/lib/seo"
 import { notFound } from "next/navigation"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
@@ -25,10 +26,7 @@ export async function generateMetadata({ params }: ProjectPageProps) {
     }
   }
 
-  return {
-    title: `${project.title} - Strata.SG`,
-    description: project.fullDescription || project.description,
-  }
+  return pageMeta("/projects/" + project.slug, project.title + " | Strata.sg", project.description, project.mainImage)
 }
 
 export default function ProjectPage({ params }: ProjectPageProps) {
@@ -40,6 +38,7 @@ export default function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <main className="min-h-screen">
+      <SearchData path={"/projects/" + project.slug} name={project.title} image={project.mainImage} />
       <Header />
       <div className="pt-16">
         <ProjectGallery project={project} />

@@ -1,5 +1,7 @@
 "use client"
 
+import { referral } from "@/lib/referral"
+
 import { FormEvent, useEffect, useRef, useState } from "react"
 import { motion } from "framer-motion"
 import { ArrowLeft, ArrowRight, ChevronDown } from "lucide-react"
@@ -105,6 +107,7 @@ export function FbEnquiry() {
         signal: AbortSignal.timeout(20000), // never hang on "Sending..."
         body: JSON.stringify({
           ...form,
+          referral,
           phone: nationalNumber(form.phone),
           countryCode: country.code,
           website,

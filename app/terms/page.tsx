@@ -2,6 +2,7 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 
 export const metadata = {
+  alternates: { canonical: "/terms" },
   title: "Terms of Service - Strata.SG | Singapore Renovation Company",
   description:
     "Strata.SG's Terms of Service outlining the terms and conditions for our renovation and construction services in Singapore.",

@@ -4,6 +4,7 @@ import { PROPERTY_TYPES, SCOPES, START_DATES, isQualified } from "@/lib/fb-lead"
 import { INBOX, SENDER_ADDRESS, sendEmail } from "@/lib/send-email"
 
 const schema = z.object({
+  referral: z.string().max(40).optional(),
   propertyType: z.enum(PROPERTY_TYPES as [string, ...string[]]),
   scope: z.enum(SCOPES as [string, ...string[]]),
   startDate: z.enum(START_DATES as [string, ...string[]]),
@@ -43,6 +44,7 @@ export async function POST(request: NextRequest) {
   }
 
   const rows = [
+    ["Entry source", lead.referral || "Unknown"],
     ["Status", qualified ? "QUALIFIED" : "Needs review"],
     ["Name", lead.name], ["Mobile", fullPhone],
     ["Property", lead.propertyType], ["Scope", lead.scope],
@@ -54,8 +56,8 @@ export async function POST(request: NextRequest) {
     await sendEmail(resendKey, {
       from: `Strata.sg Leads <${SENDER_ADDRESS}>`,
       to: [INBOX],
-      subject: `${qualified ? "[QUALIFIED] " : ""}FB lead - ${lead.propertyType} - ${lead.name}`,
-      html: `<h2>New Facebook renovation enquiry</h2><table>${rows.map(([k, v]) => `<tr><td style="padding:6px 16px 6px 0"><strong>${k}</strong></td><td>${escapeHtml(v)}</td></tr>`).join("")}</table><p><a href="https://wa.me/${lead.countryCode}${lead.phone}">Reply on WhatsApp</a></p><p>Lead ID: ${leadId}<br>Submitted: ${submittedAt}</p>`,
+      subject: `${qualified ? "[QUALIFIED] " : ""}${lead.fbclid || lead.referral === "Facebook" ? "FB" : "Website"} lead - ${lead.propertyType} - ${lead.name}`,
+      html: `<h2>New renovation enquiry</h2><table>${rows.map(([k, v]) => `<tr><td style="padding:6px 16px 6px 0"><strong>${k}</strong></td><td>${escapeHtml(v)}</td></tr>`).join("")}</table><p><a href="https://wa.me/${lead.countryCode}${lead.phone}">Reply on WhatsApp</a></p><p>Lead ID: ${leadId}<br>Submitted: ${submittedAt}</p>`,
     })
     return NextResponse.json({ ok: true, leadId, qualified })
   } catch (error) {

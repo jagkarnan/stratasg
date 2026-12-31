@@ -25,9 +25,9 @@ export function ProjectsSection() {
     <section className="py-20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-balance">
+          <h1 className="text-3xl md:text-4xl font-bold mb-4 text-balance">
             Our <span className="text-primary">Projects</span>
-          </h2>
+          </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto text-pretty">
             Explore our completed renovation projects across Singapore, from HDB flats to luxury condos and commercial
             spaces.

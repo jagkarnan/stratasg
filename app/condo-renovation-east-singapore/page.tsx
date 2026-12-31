@@ -1,3 +1,4 @@
+import { SearchData } from "@/lib/seo"
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
@@ -21,6 +22,7 @@ const whatsappUrl = "https://wa.me/6581888935?text=Hi%20Strata.sg%2C%20I%20am%20
 export default function EastCondoRenovationPage() {
   return (
     <main className="min-h-screen bg-[#f4efe5] text-[#10263d]">
+      <SearchData path="/condo-renovation-east-singapore" name="Condo renovation in East Singapore" service />
       <section className="relative isolate min-h-[90vh] overflow-hidden bg-[#10283e] text-white">
         <Image src="/images/hero-interior.jpg" alt="Completed contemporary home interior by Strata.sg" fill priority className="object-cover opacity-35" sizes="100vw" />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,31,48,.96)_0%,rgba(10,31,48,.78)_45%,rgba(10,31,48,.28)_100%)]" />
