@@ -1,0 +1,89 @@
+name: Strata search visibility
+on:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 22 * * *' # 06:17 Singapore
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+      - run: |
+          python3 -m unittest discover -s scripts
+          node --experimental-strip-types scripts/referral.test.mjs
+      - if: github.event_name == 'pull_request'
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - if: github.event_name == 'pull_request'
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+          pnpm exec tsc --noEmit
+          python3 scripts/search_audit.py
+      - if: github.event_name != 'pull_request'
+        run: python3 scripts/search_audit.py --live
+
+  ai-sample:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.ENABLE_AI_CHECKS == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - id: day
+        run: echo "weekday=$(date -u +%u)" >> "$GITHUB_OUTPUT"
+      - if: steps.day.outputs.weekday == '7' || github.event_name == 'workflow_dispatch'
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - if: steps.day.outputs.weekday == '7' || github.event_name == 'workflow_dispatch'
+        env:
+          ENABLE_AI_CHECKS: 'true'
+          OPENAI_API_KEY: ${{ secrets.STRATA_OPENAI_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.STRATA_ANTHROPIC_KEY }}
+          OPENAI_MODEL: ${{ vars.STRATA_OPENAI_MODEL }}
+          ANTHROPIC_MODEL: ${{ vars.STRATA_ANTHROPIC_MODEL }}
+        run: python3 scripts/ai_visibility.py
+      - if: always() && (steps.day.outputs.weekday == '7' || github.event_name == 'workflow_dispatch')
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-sample
+          path: visibility.json
+          retention-days: 60
+
+  google:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.event.repository.private && vars.GSC_PROVIDER != '' && vars.GSC_ACCOUNT != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: auth
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GSC_PROVIDER }}
+          service_account: ${{ vars.GSC_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/webmasters.readonly
+          create_credentials_file: false
+      - env:
+          GSC_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+          GSC_PROPERTY: ${{ vars.GSC_PROPERTY }}
+        run: python3 scripts/search_console.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: search-console
+          path: search-console.json
+          retention-days: 30

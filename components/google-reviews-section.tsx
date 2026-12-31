@@ -4,7 +4,8 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Star } from "lucide-react"
 import { useState, useEffect } from "react"
 
-export function GoogleReviewsSection() {
+export function GoogleReviewsSection({ standalone = false } = {}) {
+  const Heading = standalone ? "h1" : "h2"
   const allReviews = [
     {
       name: "Thirumalai Srinivasan",
@@ -63,9 +64,9 @@ export function GoogleReviewsSection() {
     <section className="py-12 bg-background">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-balance">
+          <Heading className="text-3xl md:text-4xl font-bold mb-4 text-balance">
             What Our <span className="text-primary">Customers Say</span>
-          </h2>
+          </Heading>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto text-pretty">
             Don't just take our word for it. Here's what our satisfied customers have to say about our renovation
             services.

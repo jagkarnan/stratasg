@@ -18,9 +18,9 @@ export function AboutSection() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Content */}
           <div>
-            <h2 className="text-3xl md:text-4xl font-bold mb-6 text-balance">
+            <h1 className="text-3xl md:text-4xl font-bold mb-6 text-balance">
               A Singapore <span className="text-primary">Renovation Partner</span> You Can Trust
-            </h2>
+            </h1>
             <p className="text-lg text-muted-foreground mb-6 text-pretty">
               With over 15 years of experience, we specialize in transforming HDBs, condos, and offices into safe,
               stylish, and lasting spaces. As an HDB-licensed and BCA-certified contractor, we combine compliance with

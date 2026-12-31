@@ -1,5 +1,7 @@
 "use client"
 
+import { referral } from "@/lib/referral"
+
 import { FormEvent, useState } from "react"
 import { ArrowRight, Check, Download, MessageCircle } from "lucide-react"
 import { trackMarketingEvent } from "@/lib/marketing-events"
@@ -54,7 +56,7 @@ export function CondoLeadForm() {
       body: JSON.stringify({
         ...form,
         page: window.location.pathname,
-        source: params.get("utm_source") || "direct",
+        source: params.get("utm_source") || referral,
         medium: params.get("utm_medium") || "none",
         campaign: params.get("utm_campaign") || "none",
         content: params.get("utm_content") || "none",

@@ -1,3 +1,11 @@
+# Search and user-directed retrieval share the public policy.
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Googlebot
+User-agent: Bingbot
 User-agent: *
 Allow: /
 Disallow: /admin/
@@ -5,33 +13,6 @@ Disallow: /private/
 Disallow: /temp/
 Disallow: /drafts/
 Disallow: /cgi-bin/
-
-# Major Search Engines
-User-agent: Googlebot
-Allow: /
-User-agent: Bingbot
-Allow: /
-User-agent: Slurp
-Allow: /  # Yahoo crawler
-
-
-# AI & LLM Crawlers
-User-agent: GPTBot
-Allow: /
-User-agent: ChatGPT-User
-Allow: /
-User-agent: ClaudeBot
-Allow: /
-User-agent: anthropic-ai
-Allow: /
-User-agent: PerplexityBot
-Allow: /
-User-agent: Google-Extended
-Allow: /
-User-agent: GeminiBot
-Allow: /  # Google Gemini AI crawler (future readiness)
-User-agent: CCBot
-Allow: /  # Common Crawl (used by AI training)
+Disallow: /api/
 
 Sitemap: https://www.strata.sg/sitemap.xml
-Host: https://www.strata.sg

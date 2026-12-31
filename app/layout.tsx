@@ -5,6 +5,7 @@ import { Suspense } from "react"
 import Script from "next/script"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import FloatingWhatsApp from "@/components/floating-whatsapp"
+import { ReferralEvents } from "@/components/referral-events"
 import { MarketingTags } from "@/components/marketing-tags"
 import "./globals.css"
 
@@ -80,6 +81,7 @@ export default function RootLayout({
       </head>
       <body className="bg-white">
         <MarketingTags />
+        <ReferralEvents />
         <Suspense fallback={<div>Loading...</div>}>
           {children}
           <FloatingWhatsApp />

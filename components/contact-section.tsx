@@ -1,5 +1,7 @@
 "use client"
 
+import { referral } from "@/lib/referral"
+
 import type React from "react"
 
 import { useState } from "react"
@@ -34,7 +36,7 @@ export function ContactSection() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, referral }),
       })
 
       let result
@@ -135,9 +137,9 @@ export function ContactSection() {
     <section className="py-20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-balance">
+          <h1 className="text-3xl md:text-4xl font-bold mb-4 text-balance">
             Get In <span className="text-primary">Touch</span>
-          </h2>
+          </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto text-pretty">
             Ready to start your renovation project? Contact us for a free consultation and quote.
           </p>

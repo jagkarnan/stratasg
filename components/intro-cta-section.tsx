@@ -10,8 +10,10 @@ export function IntroCTASection() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto text-center">
           <p className="text-xl md:text-2xl mb-8 text-muted-foreground text-pretty">
-            From Residential to Commercial Spaces – We deliver quality, on-time, and stress-free renovation services in
-            Singapore.
+            Strata.sg renovates <Link className="underline" href="/services/office-renovation">offices</Link>,{" "}
+            <Link className="underline" href="/services/commercial-renovation">shops and restaurants</Link>,{" "}
+            <Link className="underline" href="/services/hdb-renovation">HDB flats</Link> and{" "}
+            <Link className="underline" href="/services/condo-renovation">condos</Link> across Singapore.
           </p>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">

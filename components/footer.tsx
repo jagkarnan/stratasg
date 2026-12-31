@@ -1,17 +1,10 @@
+import { services } from "@/lib/services"
 import Link from "next/link"
 import { Phone, Mail, MapPin, MessageCircle, Instagram, Facebook } from "lucide-react"
 
 export function Footer() {
-  const services = [
-    "HDB Renovation",
-    "Condo Renovation",
-    "Commercial Renovation",
-    "Office Renovation",
-    "Carpentry Services",
-    "Electrical Services",
-  ]
-
   const quickLinks = [
+    { name: "Renovation Guides", href: "/articles" },
     { name: "About Us", href: "/about" },
     { name: "Projects", href: "/projects" },
     { name: "Reviews", href: "/reviews" },
@@ -56,10 +49,10 @@ export function Footer() {
               {services.map((service, index) => (
                 <li key={index}>
                   <Link
-                    href="/projects"
+                    href={"/services/" + service.slug}
                     className="text-primary-foreground/80 hover:text-secondary transition-colors text-sm"
                   >
-                    {service}
+                    {service.label}
                   </Link>
                 </li>
               ))}
